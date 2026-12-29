@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#dc2626" />
+  <title>數字炸彈</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--danger:#dc2626;--accent:#38bdf8;}
+    *{box-sizing:border-box;}
+    body{margin:0;min-height:100dvh;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;padding:calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));display:grid;place-items:center;}
+    .app{width:100%;max-width:440px;background:var(--card);border-radius:20px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,.35);}
+    .modes{display:flex;gap:8px;margin-bottom:16px;}
+    .modes button,.actions button{border:0;border-radius:12px;padding:12px;font-weight:700;cursor:pointer;}
+    .modes button{flex:1;background:#334155;color:var(--text);}
+    .modes button.active{background:var(--accent);color:#0f172a;}
+    .range{text-align:center;font-size:2rem;font-weight:800;margin:12px 0;color:#fde047;}
+    .status{min-height:3.2em;text-align:center;margin-bottom:12px;}
+    input[type="number"]{width:100%;font-size:1.5rem;text-align:center;padding:12px;border-radius:12px;border:1px solid #475569;background:#0f172a;color:var(--text);margin-bottom:12px;}
+    .actions{display:grid;grid-template-columns:1fr auto;gap:8px;}
+    #guessBtn{background:var(--danger);color:#fff;}
+    #resetBtn{background:#475569;color:#fff;padding-inline:16px;}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h1>數字炸彈</h1>
+    <div class="modes"><button id="modeAi" class="active" type="button">單人 vs AI</button><button id="mode2p" type="button">雙人對戰</button></div>
+    <div class="range"><span id="minVal">1</span> – <span id="maxVal">100</span></div>
+    <div id="status" class="status">輪到玩家 1，輸入一個範圍內的數字。</div>
+    <input id="guessInput" type="number" inputmode="numeric" placeholder="輸入數字" />
+    <div class="actions"><button id="guessBtn" type="button">引爆測試</button><button id="resetBtn" type="button">重開</button></div>
+  </main>
+  <script>
+    const MIN_INIT=1,MAX_INIT=100;let mode="ai",min=MIN_INIT,max=MAX_INIT,bomb=0,turn=1,gameOver=false;
+    const el={minVal:document.getElementById("minVal"),maxVal:document.getElementById("maxVal"),status:document.getElementById("status"),input:document.getElementById("guessInput"),guessBtn:document.getElementById("guessBtn"),resetBtn:document.getElementById("resetBtn"),modeAi:document.getElementById("modeAi"),mode2p:document.getElementById("mode2p")};
+    function resetGame(){min=MIN_INIT;max=MAX_INIT;bomb=Math.floor(Math.random()*(max-min-1))+min+1;turn=1;gameOver=false;el.minVal.textContent=min;el.maxVal.textContent=max;el.input.value="";el.input.disabled=false;el.status.textContent="輪到玩家 1，請猜 "+min+" 到 "+max+" 之間。";}
+    function applyGuess(val,actor){if(gameOver)return;if(!Number.isInteger(val)||val<=min||val>=max){el.status.textContent=actor+" 輸入無效，請輸入 "+(min+1)+" 到 "+(max-1)+" 之間的整數。";return;}if(val===bomb){gameOver=true;el.input.disabled=true;el.status.textContent="💥 炸彈是 "+bomb+"！"+actor+" 踩雷了！";return;}if(val<bomb)min=val;else max=val;el.minVal.textContent=min;el.maxVal.textContent=max;if(mode==="ai"){turn=turn===1?2:1;if(turn===2){el.status.textContent="AI 正在思考...";setTimeout(()=>{const aiGuess=Math.floor((min+max)/2);applyGuess(aiGuess,"AI");if(!gameOver){turn=1;el.status.textContent="AI 猜了 "+aiGuess+"。輪到玩家 1（"+min+" – "+max+"）。";}},500);}}else{turn=turn===1?2:1;el.status.textContent="輪到玩家 "+turn+"（"+min+" – "+max+"）。";}}
+    el.guessBtn.addEventListener("click",()=>{applyGuess(Number(el.input.value),"玩家 "+turn);el.input.value="";el.input.focus();});
+    el.modeAi.addEventListener("click",()=>{mode="ai";el.modeAi.classList.add("active");el.mode2p.classList.remove("active");resetGame();});
+    el.mode2p.addEventListener("click",()=>{mode="2p";el.mode2p.classList.add("active");el.modeAi.classList.remove("active");resetGame();});
+    el.resetBtn.addEventListener("click",resetGame);
+    if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+    resetGame();
+  </script>
+</body>
+</html>

@@ -1,25 +1,23 @@
 {
-  "name": "數字炸彈 Party Game",
+  "name": "數字炸彈",
   "short_name": "數字炸彈",
-  "description": "支援單人 AI 與雙人對戰的數字炸彈派對遊戲 PWA",
-  "lang": "zh-HK",
+  "description": "1–5 人多人數字炸彈（終極密碼）PWA",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#0f172a",
-  "theme_color": "#dc2626",
+  "theme_color": "#0f172a",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "icon-192.svg",
       "sizes": "192x192",
-      "type": "image/png",
+      "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "icon-512.svg",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
     }
   ]

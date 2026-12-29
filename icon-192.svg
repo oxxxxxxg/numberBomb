@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <rect width="192" height="192" rx="42" fill="#0f172a"/>
+  <circle cx="96.0" cy="103.68" r="53.760000000000005" fill="#1e293b" stroke="#f43f5e" stroke-width="5"/>
+  <path d="M 122.88 55.67999999999999 Q 142.07999999999998 30.72 155.52 40.32" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="157.44" cy="40.32" r="8" fill="#fde047"/>
+  <text x="96.0" y="119.03999999999999" text-anchor="middle" font-size="46" font-family="sans-serif" font-weight="900" fill="#f8fafc">💣</text>
+</svg>
